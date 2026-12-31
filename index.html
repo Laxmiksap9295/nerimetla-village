@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Nerimetla Village</title>
+    <meta name="claude:search"
+        content="A sample village website for Nerimetla. Visitors can try reporting a village problem, posting a notice and viewing places for village figures. It has a milestone-style header and is a demo, not an official site.">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f3f6f1;
+            --card: #fff;
+            --ink: #17261d;
+            --mute: #526158;
+            --line: #cbd6cc;
+            --green: #176b45;
+            --on: #fff;
+            --yellow: #f4c01e;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                color-scheme: dark;
+                --bg: #101a14;
+                --card: #19261e;
+                --ink: #eaf2ec;
+                --mute: #a7b8ac;
+                --line: #33463a;
+                --green: #62c795;
+                --on: #0c2016
+            }
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #101a14;
+            --card: #19261e;
+            --ink: #eaf2ec;
+            --mute: #a7b8ac;
+            --line: #33463a;
+            --green: #62c795;
+            --on: #0c2016
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 500 1rem/1.5 'Baloo Tammudu 2', system-ui, sans-serif
+        }
+
+        main {
+            max-width: 40rem;
+            margin: auto;
+            padding: 1rem
+        }
+
+        .stone {
+            max-width: 19rem;
+            margin: 1rem auto;
+            text-align: center;
+            border: 3px solid #17261d;
+            border-radius: 10rem 10rem 8px 8px;
+            overflow: hidden;
+            background: #fff;
+            color: #17261d
+        }
+
+        .stone div {
+            background: #f4c01e;
+            padding: 2.2rem 1rem .5rem
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.4rem;
+            line-height: 1.2
+        }
+
+        .stone p {
+            margin: .6rem
+        }
+
+        h2 {
+            margin: 2rem 0 .5rem;
+            border-bottom: 4px solid var(--yellow)
+        }
+
+        .sos {
+            background: var(--card);
+            border: 2px solid var(--yellow);
+            border-radius: 8px;
+            padding: .6rem .8rem
+        }
+
+        a {
+            color: var(--green)
+        }
+
+        input,
+        select,
+        textarea,
+        button {
+            font: inherit;
+            width: 100%;
+            padding: .6rem;
+            margin: .25rem 0;
+            border-radius: 6px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--ink)
+        }
+
+        button {
+            background: var(--green);
+            color: var(--on);
+            border: 0;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--yellow)
+        }
+
+        ul {
+            list-style: none;
+            padding: 0
+        }
+
+        li {
+            background: var(--card);
+            border-left: 6px solid var(--green);
+            border-radius: 4px;
+            padding: .6rem .8rem;
+            margin: .5rem 0;
+            overflow-wrap: anywhere
+        }
+
+        small {
+            color: var(--mute);
+            display: block
+        }
+
+        dl {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: .3rem 1rem
+        }
+
+        dd {
+            margin: 0;
+            color: var(--mute)
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: var(--scene) center bottom/cover
+        }
+
+        main {
+            background: color-mix(in srgb, var(--bg) 55%, transparent);
+            border-radius: 12px
+        }
+
+        h1 {
+            color: #8a2410
+        }
+
+        .stone p {
+            color: #0f5a39;
+            font-weight: 700;
+            font-size: 1.15rem
+        }
+
+        h2 {
+            color: light-dark(#7d2a0f, #ffd45c)
+        }
+
+        dt {
+            color: light-dark(#0b4f31, #9be8c0);
+            font-weight: 700
+        }
+
+        dd {
+            color: light-dark(#10357a, #c4d8ff);
+            font-weight: 700
+        }
+
+        a {
+            color: light-dark(#0a3f8f, #a9c8ff);
+            font-weight: 700
+        }
+
+        :root {
+            /* --scene: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20500%27%3E%3Cpath%20fill%3D%27%23bfe3f5%27%20d%3D%27M0%200H800V500H0z%27/%3E%3Ccircle%20cx%3D%27400%27%20cy%3D%2770%27%20r%3D%2736%27%20fill%3D%27%23ffd45c%27/%3E%3Cpath%20fill%3D%27%2386a98f%27%20d%3D%27M0%20250Q150%20100%20340%20230Q540%2080%20800%20230V500H0z%27/%3E%3Cpath%20fill%3D%27%2379ad4c%27%20d%3D%27M0%20230Q400%20200%20800%20235V500H0z%27/%3E%3Cpath%20fill%3D%27%23d5ab72%27%20d%3D%27M0%20320Q400%20270%20800%20325V500H0z%27/%3E%3Cg%20transform%3D%27translate%2860%20285%29%20scale%281.1%29%27%3E%3Cpath%20fill%3D%27%236b4a2b%27%20d%3D%27M-9%200L-6-80H6L9%200z%27/%3E%3Cg%20fill%3D%27%232f7a45%27%3E%3Ccircle%20cy%3D%27-115%27%20r%3D%2748%27/%3E%3Ccircle%20cx%3D%27-38%27%20cy%3D%27-90%27%20r%3D%2732%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%27-90%27%20r%3D%2732%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28110%20295%29%27%3E%3Cpath%20fill%3D%27%23fff1d6%27%20d%3D%27M0%200V-70H120V0z%27/%3E%3Cpath%20fill%3D%27%23b5533c%27%20d%3D%27M-18-65L60-128L138-65z%27/%3E%3Cpath%20fill%3D%27%236b3f22%27%20d%3D%27M48%200V-45H74V0z%27/%3E%3Cpath%20fill%3D%27%232f6690%27%20d%3D%27M12-48h22v20H12zM88-48h22v20H88z%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28285%20270%29%20scale%280.8%29%27%3E%3Cpath%20fill%3D%27%236b4a2b%27%20d%3D%27M-9%200L-6-80H6L9%200z%27/%3E%3Cg%20fill%3D%27%232f7a45%27%3E%3Ccircle%20cy%3D%27-115%27%20r%3D%2748%27/%3E%3Ccircle%20cx%3D%27-38%27%20cy%3D%27-90%27%20r%3D%2732%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%27-90%27%20r%3D%2732%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28330%20265%29%27%3E%3Cpath%20fill%3D%27%23f6d5a8%27%20d%3D%27M0%200V-70H120V0z%27/%3E%3Cpath%20fill%3D%27%23a9772f%27%20d%3D%27M-18-65L60-128L138-65z%27/%3E%3Cpath%20fill%3D%27%236b3f22%27%20d%3D%27M48%200V-45H74V0z%27/%3E%3Cpath%20fill%3D%27%232f6690%27%20d%3D%27M12-48h22v20H12zM88-48h22v20H88z%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28520%20285%29%27%3E%3Cpath%20fill%3D%27%23e8f0ff%27%20d%3D%27M0%200V-70H120V0z%27/%3E%3Cpath%20fill%3D%27%238f3d2c%27%20d%3D%27M-18-65L60-128L138-65z%27/%3E%3Cpath%20fill%3D%27%236b3f22%27%20d%3D%27M48%200V-45H74V0z%27/%3E%3Cpath%20fill%3D%27%232f6690%27%20d%3D%27M12-48h22v20H12zM88-48h22v20H88z%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28735%20300%29%20scale%281.2%29%27%3E%3Cpath%20fill%3D%27%236b4a2b%27%20d%3D%27M-9%200L-6-80H6L9%200z%27/%3E%3Cg%20fill%3D%27%232f7a45%27%3E%3Ccircle%20cy%3D%27-115%27%20r%3D%2748%27/%3E%3Ccircle%20cx%3D%27-38%27%20cy%3D%27-90%27%20r%3D%2732%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%27-90%27%20r%3D%2732%27/%3E%3C/g%3E%3C/g%3E%3Cpath%20stroke%3D%27%234f8a34%27%20stroke-width%3D%279%27%20stroke-dasharray%3D%274%2014%27%20fill%3D%27none%27%20d%3D%27M560%20340H800M545%20362H800M530%20384H640%27/%3E%3Cpath%20fill%3D%27%23e9d3a3%27%20stroke%3D%27%236b3f22%27%20stroke-width%3D%277%27%20d%3D%27M70%20385H190L215%20410H95z%27/%3E%3Cpath%20stroke%3D%27%236b3f22%27%20stroke-width%3D%277%27%20d%3D%27M70%20385v35M95%20410v38M215%20410v38M190%20385v22%27/%3E%3Cg%20transform%3D%27translate%28125%20400%29%20scale%280.85%29%27%3E%3Cpath%20stroke%3D%27%235a3825%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%20d%3D%27M-6%200L0-28L8%200M-16-34L0-50L17-60%27/%3E%3Cpath%20fill%3D%27%23ffffff%27%20d%3D%27M-9-26H9L6-12H-6z%27/%3E%3Cpath%20fill%3D%27%23ffffff%27%20d%3D%27M-9-55H9V-26H-9z%27/%3E%3Ccircle%20cy%3D%27-66%27%20r%3D%2710%27%20fill%3D%27%238d5a3b%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28265%20450%29%20scale%280.75%29%27%3E%3Cpath%20stroke%3D%27%235a3825%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%20d%3D%27M-6%200L0-28L8%200M-16-34L0-50L17-60%27/%3E%3Cpath%20fill%3D%27%237b3fa0%27%20d%3D%27M-9-26H9L6-12H-6z%27/%3E%3Cpath%20fill%3D%27%23e0447a%27%20d%3D%27M-9-55H9V-26H-9z%27/%3E%3Ccircle%20cy%3D%27-66%27%20r%3D%2710%27%20fill%3D%27%238d5a3b%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28345%20455%29%20scale%280.7%29%27%3E%3Cpath%20stroke%3D%27%235a3825%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%20d%3D%27M-6%200L0-28L8%200M-16-34L0-50L17-60%27/%3E%3Cpath%20fill%3D%27%23333f55%27%20d%3D%27M-9-26H9L6-12H-6z%27/%3E%3Cpath%20fill%3D%27%232f6fd6%27%20d%3D%27M-9-55H9V-26H-9z%27/%3E%3Ccircle%20cy%3D%27-66%27%20r%3D%2710%27%20fill%3D%27%238d5a3b%27/%3E%3C/g%3E%3Ccircle%20cx%3D%27307%27%20cy%3D%27402%27%20r%3D%2710%27%20fill%3D%27%23e23b2e%27/%3E%3Cg%20transform%3D%27translate%28640%20440%29%20scale%281%201%29%27%3E%3Cpath%20stroke%3D%27%234a3526%27%20stroke-width%3D%278%27%20d%3D%27M-32-28V0M-18-28V0M22-28V0M36-28V0%27/%3E%3Cg%20fill%3D%27%23f4f0e6%27%3E%3Cellipse%20cy%3D%27-42%27%20rx%3D%2746%27%20ry%3D%2723%27/%3E%3Ccircle%20cx%3D%27-18%27%20cy%3D%27-60%27%20r%3D%2711%27/%3E%3Cpath%20d%3D%27M32-55L52-72L70-55L62-42L42-35z%27/%3E%3C/g%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%233b2a1e%27%20stroke-width%3D%274%27%20d%3D%27M52-70q-6-18%206-24M58-70q14-6%2014-20M-44-48q-14%2012-10%2034%27/%3E%3Ccircle%20cx%3D%2758%27%20cy%3D%27-58%27%20r%3D%273%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28710%20465%29%20scale%281%201%29%27%3E%3Cpath%20stroke%3D%27%234a3526%27%20stroke-width%3D%278%27%20d%3D%27M-32-28V0M-18-28V0M22-28V0M36-28V0%27/%3E%3Cg%20fill%3D%27%23d9d2c3%27%3E%3Cellipse%20cy%3D%27-42%27%20rx%3D%2746%27%20ry%3D%2723%27/%3E%3Ccircle%20cx%3D%27-18%27%20cy%3D%27-60%27%20r%3D%2711%27/%3E%3Cpath%20d%3D%27M32-55L52-72L70-55L62-42L42-35z%27/%3E%3C/g%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%233b2a1e%27%20stroke-width%3D%274%27%20d%3D%27M52-70q-6-18%206-24M58-70q14-6%2014-20M-44-48q-14%2012-10%2034%27/%3E%3Ccircle%20cx%3D%2758%27%20cy%3D%27-58%27%20r%3D%273%27/%3E%3C/g%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%236b3f22%27%20stroke-width%3D%277%27%20d%3D%27M660%20420L545%20425L515%20468%27/%3E%3Cg%20transform%3D%27translate%28505%20462%29%20scale%281.1%29%27%3E%3Cpath%20stroke%3D%27%235a3825%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%20d%3D%27M-6%200L0-28L8%200M-16-34L0-50L17-60%27/%3E%3Cpath%20fill%3D%27%23ffffff%27%20d%3D%27M-9-26H9L6-12H-6z%27/%3E%3Cpath%20fill%3D%27%23f08a24%27%20d%3D%27M-9-55H9V-26H-9z%27/%3E%3Ccircle%20cy%3D%27-66%27%20r%3D%2710%27%20fill%3D%27%238d5a3b%27/%3E%3Cpath%20fill%3D%27%23d7261e%27%20d%3D%27M-13-70q13-22%2026%200z%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28430%20362%29%20scale%28-0.8%200.8%29%27%3E%3Cpath%20stroke%3D%27%234a3526%27%20stroke-width%3D%278%27%20d%3D%27M-32-28V0M-18-28V0M22-28V0M36-28V0%27/%3E%3Cg%20fill%3D%27%23a8653a%27%3E%3Cellipse%20cy%3D%27-42%27%20rx%3D%2746%27%20ry%3D%2723%27/%3E%3Ccircle%20cx%3D%27-18%27%20cy%3D%27-60%27%20r%3D%2711%27/%3E%3Cpath%20d%3D%27M32-55L52-72L70-55L62-42L42-35z%27/%3E%3C/g%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%233b2a1e%27%20stroke-width%3D%274%27%20d%3D%27M52-70q-6-18%206-24M58-70q14-6%2014-20M-44-48q-14%2012-10%2034%27/%3E%3Ccircle%20cx%3D%2758%27%20cy%3D%27-58%27%20r%3D%273%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28250%20350%29%20scale%280.65%200.65%29%27%3E%3Cpath%20stroke%3D%27%234a3526%27%20stroke-width%3D%278%27%20d%3D%27M-32-28V0M-18-28V0M22-28V0M36-28V0%27/%3E%3Cg%20fill%3D%27%23ffffff%27%3E%3Cellipse%20cy%3D%27-42%27%20rx%3D%2746%27%20ry%3D%2723%27/%3E%3Ccircle%20cx%3D%27-18%27%20cy%3D%27-60%27%20r%3D%2711%27/%3E%3Cpath%20d%3D%27M32-55L52-72L70-55L62-42L42-35z%27/%3E%3C/g%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%233b2a1e%27%20stroke-width%3D%274%27%20d%3D%27M52-70q-6-18%206-24M58-70q14-6%2014-20M-44-48q-14%2012-10%2034%27/%3E%3Ccircle%20cx%3D%2758%27%20cy%3D%27-58%27%20r%3D%273%27/%3E%3C/g%3E%3C/svg%3E") */
+            --scene: url("login-bg.jpg") 
+        }
+
+        .scene {
+            aspect-ratio: 8/5;
+            background: var(--scene) center/cover;
+            border-radius: 12px;
+            margin: .5rem 0
+        }
+
+        body:has(#gate:not([hidden]))::before {
+            background: url("login-bg.jpg") center/cover
+        }
+
+        /* ========================================
+   WIDER VILLAGE AND ADMIN SCREENS
+======================================== */
+
+        /* Main application screens */
+        #site,
+        #admin {
+            width: 96%;
+            max-width: 1600px;
+            margin-left: auto;
+            margin-right: auto;
+            box-sizing: border-box;
+        }
+
+        /* Admin dashboard */
+        #admin {
+            padding: 20px;
+        }
+
+        /* Complaint list container */
+        #adminlist {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            box-sizing: border-box;
+        }
+
+        /* Complaints table */
+        #adminlist table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+            table-layout: auto;
+        }
+
+        /* Table cells */
+        #adminlist th,
+        #adminlist td {
+            padding: 12px;
+            border: 1px solid #9f2222;
+            text-align: left;
+            vertical-align: top;
+            overflow-wrap: anywhere;
+        }
+
+        /* Table header */
+        #adminlist th {
+            white-space: nowrap;
+        }
+
+        /* Mobile screen */
+        @media (max-width: 768px) {
+
+            #site,
+            #admin {
+                width: 100%;
+                padding: 12px;
+            }
+
+            #adminlist {
+                overflow-x: auto;
+            }
+
+            #adminlist table {
+                min-width: 1000px;
+            }
+        }
+
+
+        #adminlist .complaint-status,
+        #adminlist .admin-remarks {
+            width: 150px;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        #adminlist .admin-remarks {
+            min-height: 75px;
+            resize: vertical;
+        }
+
+        #adminlist .update-complaint {
+            padding: 9px 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+
+        #adminlist .update-complaint:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+
+        /* Notification bell */
+        #bell {
+            position: relative;
+            cursor: pointer;
+        }
+
+        #count:not(:empty) {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 4px;
+            border-radius: 50%;
+            background: #dc2626;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        /* Notification dropdown/list */
+        #notes {
+            list-style: none;
+            padding: 0;
+            margin: 8px 0;
+            width: 100%;
+            max-width: 420px;
+            max-height: 350px;
+            overflow-y: auto;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            color: #333;
+            box-sizing: border-box;
+        }
+
+        #notes[hidden] {
+            display: none;
+        }
+
+        #notes li:hover {
+            background-color: #f5f7fa;
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <dialog id="done" aria-labelledby="donet"
+        style="background:var(--card);color:var(--ink);border:3px solid var(--green);border-radius:12px;max-width:20rem;text-align:center">
+        <h2 id="donet" style="margin-top:0">Successfully registered</h2>
+        <p>Welcome to Nerimetla village website. Log in with the mobile number or email ID you just signed up with.</p>
+        <button type="button" onclick="this.closest('dialog').close()">OK</button>
+    </dialog>
+    <!-- SCREEN 1: LOGIN AND SIGN UP -->
+    <main id="gate">
+        <h1 style="text-align:center">Nerimetla</h1>
+        <p style="text-align:center">Log in or sign up to see our village website.</p>
+        <p><small>Register with your mobile number or email address. Account access is available after verification and
+                approval.</small></p>
+        <h2>Member login / Sign up</h2>
+        <form id="entry">
+            <input name="contact" type="text" required placeholder="Mobile number or email ID"
+                aria-label="Mobile number or email ID" autocomplete="username">
+            <input name="password" type="password" required minlength="6" placeholder="Password (minimum 6 characters)"
+                aria-label="Password" autocomplete="current-password">
+            <input name="fullname" type="text" placeholder="Your name (optional, for sign up)"
+                aria-label="Your name (optional)" autocomplete="name">
+            <button type="submit" name="act" value="login">Log in</button>
+            <button type="submit" name="act" value="signup">Create account</button>
+        </form>
+        <p id="msg" role="status"></p>
+        <p><small id="auth-help">Your account will be securely managed through Supabase. Email or mobile verification
+                may be required.</small></p>
+    </main>
+    <!-- SCREEN 2: VILLAGE HOME PAGE -->
+    <main id="site" hidden aria-label="Nerimetla village home">
+        <div style="display:flex;justify-content:flex-end;align-items:center;gap:.6rem"><span id="who"
+                style="font-weight:700;text-align:right;overflow-wrap:anywhere"></span><button id="bell" type="button"
+                style="width:auto" aria-expanded="false">🔔 <span id="count"></span></button><button id="toadmin"
+                type="button" style="width:auto" hidden>Admin</button><button id="logout" type="button"
+                style="width:auto">Log out</button></div>
+        <ul id="notes" hidden aria-label="Notifications"></ul>
+        <header class="stone">
+            <div>
+                <h1>Nerimetla</h1>
+            </div>
+            <p>Our village website<br>మన గ్రామం</p>
+        </header>
+        <dl aria-label="Basic information"
+            style="background:var(--card);border:2px solid var(--line);border-radius:8px;padding:.6rem .8rem">
+            <dt>Panchayat</dt>
+            <dd>Nerimetla</dd>
+            <dt><a href="https://ejalshakti.gov.in/IMISReports/Reports/BasicInformation/rpt_RWS_RuralPopulation_H.aspx?Rep=0"
+                    target="_blank" rel="noopener" style="text-decoration:underline">Total population</a></dt>
+            <dd>2,137</dd>
+            <dt>Geographical area</dt>
+            <dd>9.91 sq km</dd>
+            <dt>Households</dt>
+            <dd>575</dd>
+            <dt>Revenue village code</dt>
+            <dd>594881</dd>
+        </dl>
+        <p><a href="https://swarnapanchayat.apcfss.in/SwarnaPanchayatServices" target="_blank" rel="noopener">Pay house
+                tax, water tax and other taxes online</a></p>
+        <p><a href="https://ejalshakti.gov.in/jjm/citizen_corner/villageinformation.aspx" target="_blank"
+                rel="noopener">Jal Jeevan Mission</a><small>Check water connections and water quality in our
+                village.</small></p>
+        <p><a href="https://maps.app.goo.gl/1dr6rjofB9RksYYr7" target="_blank" rel="noopener">See Nerimetla on Google
+                Maps</a></p>
+        <p class="sos">In an emergency, call <a href="tel:112">112</a>. Do not wait for a reply here.</p>
+        <p><small>Community information is visible to signed-in, approved members.</small></p>
+
+        <h2>Report a problem / సమస్య</h2>
+        <form id="issue" method="post">
+            <select name="type" id="issue-category" aria-label="Type of problem" required>
+                <option value="Drinking water">Drinking water</option>
+                <option value="Electricity">Electricity</option>
+                <option value="Road">Road</option>
+                <option value="Drainage">Drainage</option>
+                <option value="Street light">Street light</option>
+                <option value="Other">Other</option>
+            </select>
+            <input name="place" required placeholder="Street or landmark" aria-label="Street or landmark">
+            <textarea name="text" id="issue-description" required maxlength="5000" placeholder="What is the problem?"
+                aria-label="Problem details"></textarea>
+            <button type="submit">Report problem</button>
+        </form>
+
+
+        <ul id="issues"></ul>
+
+        <h2>Notice board / ప్రకటనలు</h2>
+        <form id="notice">
+            <input name="text" id="notice-text" required maxlength="1000" placeholder="Share news with the village"
+                aria-label="Notice">
+            <button>Post notice</button>
+        </form>
+        <ul id="notices"></ul>
+
+        <h2>Village details / గ్రామ వివరాలు</h2>
+        <dl>
+            <dt>Total voters</dt>
+            <dd>1,806</dd>
+            <dt>Farming land</dt>
+            <dd>To be added</dd>
+        </dl>
+        <p><a href="https://voters.eci.gov.in" target="_blank" rel="noopener">Check your name on the official voter
+                website</a></p>
+        <p><a href="https://swarnapanchayat.apcfss.in/OutsidePanchayatProfileView" target="_blank" rel="noopener">View
+                our Panchayat Profile</a></p>
+        <p><a href="https://voters.eci.gov.in/download-eroll" target="_blank" rel="noopener">Download the voter list
+                from the Election Commission</a><small>Choose Andhra Pradesh, Anantapur (Ananthapuramu) district,
+                assembly constituency 149 Uravakonda, then download parts 154 and 155 for Nerimetla.<br>Final roll
+                published 22-12-2026. Part 154: 958 voters. Part 155: 848 voters. Total: 1,806 (903 male, 903
+                female).</small></p>
+        <h2>Other links</h2>
+        <p><a href="https://apseva.ap.gov.in/#/home" target="_blank" rel="noopener">AP Seva Portal</a></p>
+        <p><a href="https://bm-sgsw.ap.gov.in/BM/" target="_blank" rel="noopener">Beneficiary Management Portal</a></p>
+        <p><a href="https://onlineap.meeseva.gov.in/CitizenPortal/UserInterface/Citizen/Home.aspx" target="_blank"
+                rel="noopener">Mee Seva Portal</a></p>
+        <p><a href="https://www.aptransport.org/" target="_blank" rel="noopener">AP Transport</a></p>
+    </main>
+    <!-- SCREEN 3: ADMIN -->
+    <main id="admin" hidden aria-label="Village administration">
+        <button id="back" type="button">Back to village page</button>
+        <h1>Admin: List Of reported issues</h1>
+        <div id="adminlist"></div>
+    </main>
+    <!-- Supabase authentication and application logic are loaded below. Do not add the old localStorage demo scripts here. -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/test-connection.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/complaints.js"></script>
+    <script src="js/notices.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/village.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/notifications.js"></script>
+
+</body>
+
+</html>
